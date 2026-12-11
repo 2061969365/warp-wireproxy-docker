@@ -13,7 +13,8 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /assets
 RUN set -eux; \
-    curl -fsSL "$ASSETS_BASE_URL/sha256sums.txt" -o sha256sums.txt; \
+    curl -fsSL "$ASSETS_BASE_URL/sha256sums.txt" -o sha256sums.raw; \
+    tr -d '\r' < sha256sums.raw > sha256sums.txt; \
     for b in zen-direct wireproxy wgcf; do \
       curl -fsSL "$ASSETS_BASE_URL/$b" -o "$b"; \
     done; \
